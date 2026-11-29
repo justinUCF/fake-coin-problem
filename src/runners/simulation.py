@@ -5,6 +5,7 @@
 from tools import scale
 from tools.timer import stopwatch
 from tools.coins import initialize_coins
+from tools.results import print_results
 from brute_force.brute_force import brute_force
 from divide_and_conquer.divide_and_conquer import divide_and_conquer
 
@@ -31,7 +32,10 @@ def simulation(count):
             prefix, coin_pile = initialize_coins(number_of_coins)
             result, elapsed = stopwatch(prefix, brute_force, coin_pile)
             brute_force_times[i][j] = elapsed
+        print_results(prefix, result, elapsed, number_of_coins)
+    print("\nSimulation Number       Time in Nanoseconds (displaying 5 runtimes per simulation)")    
     print_brute_force_times(SIMULATION_ITERATIONS, SIMULATION_RUNS)
+
     # repeat above process for divide and conquer
     print("\nEXECUTING DIVIDE AND CONQUER ALGORITHM...\n")
     for i in range(SIMULATION_ITERATIONS):
@@ -43,7 +47,10 @@ def simulation(count):
             prefix, coin_pile = initialize_coins(number_of_coins)
             result, elapsed = stopwatch(prefix, divide_and_conquer, coin_pile)
             divide_and_conquer_times[i][j] = elapsed
+        print_results(prefix, result, elapsed, number_of_coins)
+    print("\nSimulation Number       Time in Nanoseconds (displaying 5 runtimes per simulation)")    
     print_divide_and_conquer_times(SIMULATION_ITERATIONS, SIMULATION_RUNS)
+    return    
 
 # method used to print run times for brute force
 def print_brute_force_times(SIMULATION_ITERATIONS, SIMULATION_RUNS):

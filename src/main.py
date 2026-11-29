@@ -15,7 +15,11 @@ def main():
     args = parser.parse_args()
 
     if args.mode == "simulation":
-        simulation(get_user_input())
+        run_again = "y"
+        while run_again.lower() == "y":
+            simulation(get_user_input())
+            run_again = input("Would you like to run again? (Y/n) ")
+        print("Thanks for playing! Ending Program...")
     elif args.mode == "experiment":
         data = experiment()
         graph_results(data)
