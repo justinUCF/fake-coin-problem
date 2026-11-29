@@ -13,6 +13,8 @@ def graph_results(data):
     sizes = []
     brute_force_times = []
     divide_and_conquer_times = []
+    brute_force_percent_differences = []
+    divide_and_conquer_percent_differences = []
 
     # grab data for brute force
     brute_force_data = data[0]
@@ -39,6 +41,25 @@ def graph_results(data):
     for data_tuple in divide_and_conquer_data:
         predicted_divide_and_conquer.append(math.log(data_tuple[0], 3) * divide_and_conquer_cmax)
 
+    # build lists used in tables
+    for i in range(len(sizes)):
+        brute_force_percent_differences.append(100*(predicted_brute_force[i] - brute_force_times[i]) / predicted_brute_force[i])
+        divide_and_conquer_percent_differences.append(100*(predicted_divide_and_conquer[i] - divide_and_conquer_times[i]) / predicted_divide_and_conquer[i])
+    # get averages
+    brute_force_average_difference = sum(brute_force_percent_differences) / len(brute_force_percent_differences)
+    divide_and_conquer_average_difference = sum(divide_and_conquer_percent_differences) / len(divide_and_conquer_percent_differences)
+
+    # build tables
+    brute_force_table_rows = []
+    divide_and_conquer_table_rows = []
+    for i in range(len(sizes)):
+        brute_force_table_rows.append([f"{sizes[i]:,}", f"{brute_force_times[i]:,.0f}", f"{brute_force_values_of_cn[i]:.2f}", f"{predicted_brute_force[i]:,.0f}", f"{brute_force_percent_differences[i]:.2f}"])
+        divide_and_conquer_table_rows.append([f"{sizes[i]:,}", f"{divide_and_conquer_times[i]:,.0f}", f"{divide_and_conquer_values_of_cn[i]:.2f}", f"{predicted_divide_and_conquer[i]:,.0f}", f"{divide_and_conquer_percent_differences[i]:.2f}"])
+    brute_force_table_rows.append(["c_max", "", f"{brute_force_cmax:.2f}", "", ""])
+    brute_force_table_rows.append(["Average", "", "", "", f"{brute_force_average_difference:.2f}"])
+    divide_and_conquer_table_rows.append(["c_max", "", f"{divide_and_conquer_cmax:.2f}", "", ""])
+    divide_and_conquer_table_rows.append(["Average", "", "", "", f"{divide_and_conquer_average_difference:.2f}"])
+
     # first graph comparison of both algorithms 
     plt.figure(figsize=(10, 6))
     plt.plot(sizes, brute_force_times, marker="o", label="Brute Force")
@@ -53,8 +74,14 @@ def graph_results(data):
     
     # second graph written by justin
 
-    # third graph analysis of brute force theo vs simu
-    plt.figure(figsize=(10,6))
+    # third graph analysis of brute force theo vs simu with table for c(n)
+    plt.figure(figsize=(16,6))
+    plt.subplot(1,2,1)
+    plt.axis("off")
+    plt.title("Brute Force: Hidden Constant and % Difference")
+    table = plt.table(cellText=brute_force_table_rows, colLabels=["Coins", "Measured (ns)", "c(n)", "Predicted (ns)", "% Difference"], loc="center", cellLoc="center")
+    table.scale(1, 1.5)
+    plt.subplot(1, 2, 2)
     plt.plot(sizes, brute_force_times, marker="o", label="Measured")
     plt.plot(sizes, predicted_brute_force, linestyle="--", label="Predicted")
     plt.title("Brute Force: Measured vs Predicted Running Time")
@@ -66,7 +93,13 @@ def graph_results(data):
     plt.xticks(sizes)
 
     # fourth graph analysis of Divide and Conquer theo vs simu
-    plt.figure(figsize=(10,6))
+    plt.figure(figsize=(16,6))
+    plt.subplot(1,2,1)
+    plt.axis("off")
+    plt.title("Divide and Conquer: Hidden Constant and % Difference")
+    table = plt.table(cellText=divide_and_conquer_table_rows, colLabels=["Coins", "Measured (ns)", "c(n)", "Predicted (ns)", "% Difference"], loc="center", cellLoc="center")
+    table.scale(1, 1.5)
+    plt.subplot(1, 2, 2)
     plt.plot(sizes, divide_and_conquer_times, marker="o", label="Measured")
     plt.plot(sizes, predicted_divide_and_conquer, linestyle="--", label="Predicted")
     plt.title("Divide and Conquer: Measured vs Predicted Running Time")
