@@ -17,7 +17,8 @@ def main():
     if args.mode == "simulation":
         simulation(get_user_input())
     elif args.mode == "experiment":
-        graph_results(experiment())    
+        data = experiment()
+        graph_results(data)
 
 # control mechanism to execute main
 if __name__ == "__main__":

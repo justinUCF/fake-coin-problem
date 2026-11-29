@@ -73,6 +73,7 @@ def graph_results(data):
     plt.xticks(sizes)
     
     # second graph written by justin
+    plot_weighings(data)
 
     # third graph analysis of brute force theo vs simu with table for c(n)
     plt.figure(figsize=(16,6))
@@ -111,5 +112,26 @@ def graph_results(data):
     plt.xticks(sizes)
 
     plt.show()
+
+    return
+
+# graph 2 from the design document: number of weighings versus input size, average and worst case runs.
+def plot_weighings(data):
+    # data tuples are (N, average_time, average_weighings, max_weighings)
+    brute_force_data = data[0]
+    divide_and_conquer_data = data[1]
+    sizes = [data_tuple[0] for data_tuple in brute_force_data]
+
+    for name, algorithm_data in (("Brute Force", brute_force_data), ("Divide and Conquer", divide_and_conquer_data)):
+        plt.figure(figsize=(10, 6))
+        plt.plot(sizes, [data_tuple[2] for data_tuple in algorithm_data], marker="o", label="Average")
+        plt.plot(sizes, [data_tuple[3] for data_tuple in algorithm_data], marker="o", label="Worst Case")
+        plt.title(f"{name}: Number of Weighings vs Input Size")
+        plt.xlabel("Number of Coins in the Pile")
+        plt.ylabel("Number of Weighings")
+        plt.legend()
+        plt.grid(axis="y")
+        plt.ticklabel_format(style="plain", axis="y")
+        plt.xticks(sizes)
 
     return
