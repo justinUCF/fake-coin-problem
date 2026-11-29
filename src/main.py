@@ -6,7 +6,7 @@ import argparse
 from tools.user_input import get_user_input
 from runners.simulation import simulation
 from runners.experiment import experiment
-from tools.graphs import graph_results, plot_weighings
+from tools.graphs import graph_results
 
 # main executable function
 def main():
@@ -19,7 +19,6 @@ def main():
     elif args.mode == "experiment":
         data = experiment()
         graph_results(data)
-        plot_weighings(data)
 
 # control mechanism to execute main
 if __name__ == "__main__":
