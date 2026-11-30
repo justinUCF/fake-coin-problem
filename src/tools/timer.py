@@ -7,3 +7,4 @@ def stopwatch(prefix, algorithm, coins):
     result = algorithm(prefix, coins)
     elapsed = time.perf_counter_ns() - start
     return result, elapsed
+    

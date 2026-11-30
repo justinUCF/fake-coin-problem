@@ -54,7 +54,6 @@ def simulation(count):
 
 # method used to print run times for brute force
 def print_brute_force_times(SIMULATION_ITERATIONS, SIMULATION_RUNS):
-    global brute_force_times
     for i in range(SIMULATION_ITERATIONS):
         print(f"Simulation Iteration {i + 1}: ", end="")
         for j in range(SIMULATION_RUNS):
@@ -64,7 +63,6 @@ def print_brute_force_times(SIMULATION_ITERATIONS, SIMULATION_RUNS):
 
 # method used to print run times for divide and conquer
 def print_divide_and_conquer_times(SIMULATION_ITERATIONS, SIMULATION_RUNS):
-    global brute_force_times
     for i in range(SIMULATION_ITERATIONS):
         print(f"Simulation Iteration {i + 1}: ", end="")
         for j in range(SIMULATION_RUNS):

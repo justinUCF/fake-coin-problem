@@ -2,7 +2,6 @@
 from tools import scale
 from tools.timer import stopwatch
 from tools.coins import initialize_coins
-from tools.results import print_results
 from brute_force.brute_force import brute_force
 from divide_and_conquer.divide_and_conquer import divide_and_conquer
 from scipy.stats import sigmaclip
@@ -64,3 +63,4 @@ def experiment():
         # reset counter
         current_run = 0
     return brute_force_data, divide_and_conquer_data
+    
