@@ -60,12 +60,13 @@ def graph_results(data):
     divide_and_conquer_table_rows.append(["c_max", "", f"{divide_and_conquer_cmax:.2f}", "", ""])
     divide_and_conquer_table_rows.append(["Average", "", "", "", f"{divide_and_conquer_average_difference:.2f}"])
 
+    sizes = [(x / 1000) for x in sizes]
     # first graph comparison of both algorithms 
     plt.figure(figsize=(10, 6))
     plt.plot(sizes, brute_force_times, marker="o", label="Brute Force")
     plt.plot(sizes, divide_and_conquer_times, marker="o", label="Divide and Conquer")
     plt.title("Running Time Comparison of Both Algorithms")
-    plt.xlabel("Number of Coins in the Pile")
+    plt.xlabel("Number of Coins in the Pile (per thousand)")
     plt.ylabel("Running Time in Nanoseconds")
     plt.legend()
     plt.grid(axis="y")
@@ -86,7 +87,7 @@ def graph_results(data):
     plt.plot(sizes, brute_force_times, marker="o", label="Measured")
     plt.plot(sizes, predicted_brute_force, linestyle="--", label="Predicted")
     plt.title("Brute Force: Measured vs Predicted Running Time")
-    plt.xlabel("Number of Coins in the Pile")
+    plt.xlabel("Number of Coins in the Pile (per thousand)")
     plt.ylabel("Running Time in Nanoseconds")
     plt.legend()
     plt.grid(axis="y")
@@ -104,7 +105,7 @@ def graph_results(data):
     plt.plot(sizes, divide_and_conquer_times, marker="o", label="Measured")
     plt.plot(sizes, predicted_divide_and_conquer, linestyle="--", label="Predicted")
     plt.title("Divide and Conquer: Measured vs Predicted Running Time")
-    plt.xlabel("Number of Coins in the Pile")
+    plt.xlabel("Number of Coins in the Pile (per thousand)")
     plt.ylabel("Running Time in Nanoseconds")
     plt.legend()
     plt.grid(axis="y")
@@ -121,13 +122,13 @@ def plot_weighings(data):
     brute_force_data = data[0]
     divide_and_conquer_data = data[1]
     sizes = [data_tuple[0] for data_tuple in brute_force_data]
-
+    sizes = [(x / 1000) for x in sizes]
     for name, algorithm_data in (("Brute Force", brute_force_data), ("Divide and Conquer", divide_and_conquer_data)):
         plt.figure(figsize=(10, 6))
         plt.plot(sizes, [data_tuple[2] for data_tuple in algorithm_data], marker="o", label="Average")
         plt.plot(sizes, [data_tuple[3] for data_tuple in algorithm_data], marker="o", label="Worst Case")
         plt.title(f"{name}: Number of Weighings vs Input Size")
-        plt.xlabel("Number of Coins in the Pile")
+        plt.xlabel("Number of Coins in the Pile (per thousand)")
         plt.ylabel("Number of Weighings")
         plt.legend()
         plt.grid(axis="y")

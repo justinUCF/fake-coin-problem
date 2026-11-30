@@ -53,11 +53,11 @@ def experiment():
         # find the average for brute force
         # weighings are not sigma clipped: a high count is a real result (fake coin near the end), not timing noise
         # the max is the worst case observed in these runs, the formulas give the theoretical worst case
-        clean_run_times = sigmaclip(brute_force_run_times, low= 3.0, high = 3.0)
+        clean_run_times = sigmaclip(brute_force_run_times, low= 2.0, high = 2.0)
         selected_average = float(clean_run_times.clipped.mean())
         brute_force_data.append((coin_pile, selected_average, sum(brute_force_weighings) / NUMBER_OF_RUNS, max(brute_force_weighings)))
         # find the average for divide and conquer
-        clean_run_times = sigmaclip(divide_and_conquer_run_times, low= 3.0, high = 3.0)
+        clean_run_times = sigmaclip(divide_and_conquer_run_times, low= 2.0, high = 2.0)
         selected_average = float(clean_run_times.clipped.mean())
         divide_and_conquer_data.append((coin_pile, selected_average, sum(divide_and_conquer_weighings) / NUMBER_OF_RUNS, max(divide_and_conquer_weighings)))
         # reset counter
