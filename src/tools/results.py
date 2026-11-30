@@ -4,7 +4,7 @@
 # imports
 from tools import scale
 
-# print method for results in simulation mode.
+# Print method for results in simulation mode.
 def print_results(prefix, fake_coin, time, count):
     fake_coin_weight = prefix[fake_coin + 1] - prefix[fake_coin]
     if fake_coin_weight < 2:

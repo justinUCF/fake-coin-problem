@@ -1,7 +1,6 @@
 # FAKE COIN PROBLEM
 # AUTHORS: Giorgio Miguel Torregrosa and Justin Gamboa
 
-# imports
 from tools import scale
 from tools.timer import stopwatch
 from tools.coins import initialize_coins
@@ -13,33 +12,36 @@ from divide_and_conquer.divide_and_conquer import divide_and_conquer
 brute_force_times = [[0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0]]
 divide_and_conquer_times = [[0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0], [0,0,0,0,0]]
 
-# runs a simulation to gather times for each algorithm
+# Runs a simulation to gather times for each algorithm
 def simulation(count):
-    # constant variables
+    # Constant Variables
     INCREMENT_COUNT = 2048
     SIMULATION_ITERATIONS = 10
     SIMULATION_RUNS = 5
-    # start the similation for brute force
-    # run the simulation 5 times at N coins, record time
-    # increment N by 2048 ten times, run simualtion 5 times at each iteration, record time at each iteration
+
+    # Start the similation for brute force. Run the simulation 5 times at N coins, record time.
+    # Increment N by 2048 ten times, run simualtion 5 times at each iteration, record time at each iteration
     print("\nEXECUTING BRUTE FORCE ALGORITHM...\n")
     for i in range(SIMULATION_ITERATIONS):
-        # increment number of coins for the next pile
+        # Increment number of coins for the next pile
         number_of_coins = count + INCREMENT_COUNT * i
+
         for j in range(SIMULATION_RUNS):
-            # reset the weigh counter so each pile is counted independently
+            # Reset the weigh counter so each pile is counted independently
             scale.weighings = 0
             prefix, coin_pile = initialize_coins(number_of_coins)
             result, elapsed = stopwatch(prefix, brute_force, coin_pile)
             brute_force_times[i][j] = elapsed
+
         print_results(prefix, result, elapsed, number_of_coins)
+
     print("\nSimulation Number       Time in Nanoseconds (displaying 5 runtimes per simulation)")    
     print_brute_force_times(SIMULATION_ITERATIONS, SIMULATION_RUNS)
 
-    # repeat above process for divide and conquer
+    # Repeat above process for divide and conquer...
     print("\nEXECUTING DIVIDE AND CONQUER ALGORITHM...\n")
     for i in range(SIMULATION_ITERATIONS):
-        # increment number of coins for the next pile
+        # Increment number of coins for the next pile
         number_of_coins = count + INCREMENT_COUNT * i
         for j in range(SIMULATION_RUNS):
             # reset the weigh counter so each pile is counted independently

@@ -4,7 +4,7 @@
 **Course:** COT5405 - Design and Analysis of Algorithms
 
 ## Overview
-This project simulates the Fake Coin Problem: Identifying a single fake coin among N identical weighted coins using two approaches: **Brute Force** and **Divide & Conquer**. 
+This project simulates the Fake Coin Problem identifying a single fake coin among N identical weighted coins using two approaches: **Brute Force** and **Divide & Conquer**. 
 
 ## Requirements
 - Python 3.12+
@@ -28,6 +28,8 @@ Select a mode using the --mode flag (default: simulation):
 
 ```bash
 python src/main.py --mode simulation
+
+python src/main.py --mode experiment
 ```
 
 |Mode|Description|

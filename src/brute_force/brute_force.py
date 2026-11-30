@@ -1,10 +1,8 @@
 # FAKE COIN PROBLEM
 # AUTHORS: Giorgio Miguel Torregrosa and Justin Gamboa
 
-# imports
 from tools.scale import scale
 
-# global variables
 genuine_coin = None
 
 # brute force algorithm used to find a fake coin in at most N/2 weighings

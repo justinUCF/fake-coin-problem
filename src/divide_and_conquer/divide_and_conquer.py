@@ -1,12 +1,10 @@
 # FAKE COIN PROBLEM
 # AUTHORS: Giorgio Miguel Torregrosa and Justin Gamboa
 
-# imports
 import math
 from tools import scale as scale_module
 from tools.scale import scale, scale_phase2
 
-# global variables
 genuine_coin = None
 
 # optimized algorithm that preforms the least amount of weighings to find the fake coin. (wrapper)
